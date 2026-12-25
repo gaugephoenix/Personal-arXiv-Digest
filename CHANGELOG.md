@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — Holiday-aware scheduling
+
+- Add an automatic holiday pause/resume policy to the starter and example profile, based on official arXiv notices and the reader's time zone.
+- Authorize the existing recurring task to apply verified schedule exceptions without disabling it or changing its ordinary cadence; retain quiet freshness checks when exceptions or restart timing cannot be verified.
+- Preserve pending coverage across the break, distinguish holiday deferrals from delayed releases, and catch up without duplicate papers after resumption. Document migration and scheduler-dependent limitations; live acceptance tests are still required.
+
 ## v2.1.0-beta.1 — Public beta
 
 - Publish the v2.1 starter in a separate clean distribution repository with public onboarding instructions, example profile, annotated sample digest, FAQ, validation checklist and an MIT license.
