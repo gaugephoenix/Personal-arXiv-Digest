@@ -23,6 +23,12 @@ Yes. Choose personalized recommendation categories and complete-list categories 
 
 Check the dated headings on the official arXiv new and recent listings, [availability schedule](https://info.arxiv.org/help/availability.html), [blog](https://blog.arxiv.org/) and [operational status](https://status.arxiv.org/). The scheduled release, email receipt and local date can differ. The US Eastern time offset changes seasonally. Choose a delivery time with a buffer; add a second check if releases arrive late. Treat an unverified expected batch as pending, not empty. RSS is optional corroboration, not a replacement for reconciliation.
 
+## Does the digest automatically pause during arXiv holidays?
+
+Yes, when the schedule change is supported and verifiable. The task checks the [official arXiv schedule](https://info.arxiv.org/help/availability.html), [holiday announcements](https://blog.arxiv.org/) and [service status](https://status.arxiv.org/). It keeps the last expected normal scan, skips only confirmed no-release scan times and resumes at the first agreed scan at or after the published restart time in your time zone. The task remains enabled, with dated schedule exceptions or a safely deferred start rather than a separate restart task. Unexpected delays or unresolved expected batches are not treated as holidays.
+
+If the restart time is unclear or the platform cannot reliably edit its own schedule, it retains lightweight checks and suppresses routine no-new-paper notifications during the confirmed break where supported. It still reports verified additions, failures and material coverage gaps. On resumption it catches up all missed announcements and unresolved gaps. Existing users can copy the updated Holiday-aware scheduling subsection from the starter into their private profile and ask the assistant to update the existing task using the starter's operational instructions. No manual restart should be necessary when scheduling is supported.
+
 ## Will I get duplicates if I run the task twice a day?
 
 The prompt instructs deduplication by base arXiv ID and coverage tracking by announcement date, category and section. This requires access to prior delivered entries. If history or archive details cannot be retrieved, exact no-repeat and catch-up guarantees are not possible. It must report the gap rather than guess or silently mark it complete. Keep the two checks in the same digest thread when the platform supports this; no separate task per category is needed.
