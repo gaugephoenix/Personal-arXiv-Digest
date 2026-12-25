@@ -27,5 +27,12 @@ Sources: [arXiv category taxonomy](https://arxiv.org/category_taxonomy), [FlashA
 - [ ] Rate a real entry, verify one row is saved, change it, remove it, and verify silence is not a downgrade. Test edit conflicts without overwriting unrelated changes.
 - [ ] Test a stale listing or unavailable history; verify coverage remains pending, no duplicate recommendations, and no fabricated results.
 - [ ] Test an additional classification and a provider with equivalent GitHub, web and scheduling tools before claiming cross-provider support.
+- [ ] Holiday scheduling: test a verified deferral with a known restart; confirm the last normal scan is kept, only affected occurrences are skipped, the regular cadence and time zone survive, the existing task remains enabled, and its next occurrence matches the first agreed scan at or after resumption.
+- [ ] Test an uncertain holiday notice, an unexpected delay and unsupported schedule exceptions; confirm no permanent pause, no false completion, a lightweight fallback and clear alerts for material gaps.
+- [ ] Test recovery after a holiday with an older unresolved gap, and a holiday spanning a local date boundary or daylight-saving change; verify deduplicated catch-up and correct time-zone conversion.
+
+### Holiday timing reference case (static, not a live scheduling test)
+
+The [2026 end-of-year notice](https://blog.arxiv.org/2026/11/25/holiday-announcement-schedule/) sets the deferred release for 28 December 2026 at 20:00 US Eastern time. For a fictional reader in Europe/Amsterdam, that is 29 December at 02:00 CET; a regular 14:00 local scan should resume on 29 December after the previously expected batch has been checked. The test should not assume the US holiday date equals the reader's local date. The new self-rescheduling behavior still requires live acceptance testing.
 
 For a beta issue report, record actual and expected behavior and redacted source links; never post private profiles or tokens.
