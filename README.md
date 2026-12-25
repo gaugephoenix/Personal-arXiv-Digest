@@ -4,7 +4,7 @@
 
 A no-code starter kit for researchers who want a daily digest of new arXiv papers, not another general-purpose feed. Use it with an AI assistant that can retrieve live arXiv listings, read your GitHub profile, and run scheduled tasks. The guided setup is designed for ChatGPT.
 
-**Version:** v2.1.0-beta.1 · Public beta
+**Version:** v2.1.0-beta.1 · Public beta (main includes the unreleased holiday scheduling update)
 
 ## Quick start
 
@@ -24,6 +24,7 @@ A no-code starter kit for researchers who want a daily digest of new arXiv paper
 - Five modes: standard, quick, technical, exploration and travel. Modes change the presentation, not the category coverage.
 - Explicit feedback, temporary focus, watchlist and profile-management commands. Silence never becomes a negative rating.
 - A read-only scheduled digest that uses the latest version of your private GitHub profile, checks arXiv announcement freshness and recovers missed batches when history and listings permit.
+- Holiday-aware scheduling: skips confirmed no-release scan times and resumes at the next agreed scan after arXiv reopens, when the scheduler supports verified exceptions. Otherwise it keeps lightweight checks and avoids routine empty digests.
 
 ## Example
 
@@ -52,13 +53,13 @@ Public starter prompt  →  Your private GitHub profile
                           Your private profile updated
 ```
 
-The starter never needs access to another reader's profile. Your recurring task references the exact path and branch of your profile; preferences and feedback are not duplicated in the task prompt. Zotero interactions are manual and opt-in: open a paper with Zotero Connector running or use Zotero Web and verify both metadata and attachment.
+The starter never needs access to another reader's profile. Your recurring task references the exact path and branch of your profile; preferences and feedback are not duplicated in the task prompt. The live profile also governs holiday handling; the existing recurring task stays enabled and only its schedule may be adjusted for confirmed deferrals. Existing readers should migrate the holiday subsection and update the operational task instructions rather than create a separate task. Zotero interactions are manual and opt-in: open a paper with Zotero Connector running or use Zotero Web and verify both metadata and attachment.
 
 ## Compatibility and limitations
 
 ChatGPT is the reference integration. Availability of GitHub tools, scheduling, browsing and repository writing varies by plan, account, workspace and product surface. No external API keys or software are required for the guided ChatGPT workflow. Other assistants can use the Markdown research profile and selection instructions, but GitHub reads, writes, scheduling, coverage history and paper access require equivalent tools; no other model integration is claimed to be tested.
 
-This is a prompt-based beta, not a standalone installed crawler, a hosted service, or a guarantee of complete delivery. arXiv releases can be delayed; check official dated listings. When old digest history is unavailable, the assistant must not guess which paper IDs have already been delivered. Affiliation verification and PDF inspection may be incomplete. See the [FAQ](FAQ.md) and [validation checklist](VALIDATION.md).
+This is a prompt-based beta, not a standalone installed crawler, a hosted service, or a guarantee of complete delivery. arXiv releases can be delayed; check official dated listings. When old digest history is unavailable, the assistant must not guess which paper IDs have already been delivered. Actual holiday schedule exceptions require a scheduler that can safely edit and verify its own recurrence; the fallback is quiet scheduled checks, not a fully paused task. Affiliation verification and PDF inspection may be incomplete. See the [FAQ](FAQ.md) and [validation checklist](VALIDATION.md).
 
 ## Contributing
 
